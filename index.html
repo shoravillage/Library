@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المكتبة الإلكترونية - الوحدة المحلية لقرية الشعراء</title>
+<style>
+  :root{
+    --primary:#0b5d3b;
+    --secondary:#16a085;
+    --accent:#f39c12;
+    --bg:#f4f7f6;
+    --card:#ffffff;
+    --text:#2c3e50;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Tahoma','Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;}
+  header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:30px 20px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.15);}
+  header h1{font-size:28px;margin-bottom:8px;}
+  header p{font-size:15px;opacity:.9;}
+  .search-bar{max-width:600px;margin:20px auto;padding:0 15px;}
+  .search-bar input{width:100%;padding:14px 18px;font-size:16px;border:none;border-radius:30px;box-shadow:0 2px 8px rgba(0,0,0,.15);outline:none;}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:15px;background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 6px rgba(0,0,0,.08);}
+  nav button{background:var(--bg);border:2px solid var(--secondary);color:var(--primary);padding:8px 18px;border-radius:20px;cursor:pointer;font-size:14px;font-weight:bold;transition:.2s;}
+  nav button:hover,nav button.active{background:var(--secondary);color:#fff;}
+  main{max-width:1000px;margin:20px auto;padding:0 15px;}
+  section{display:none;animation:fade .3s;}
+  section.active{display:block;}
+  @keyframes fade{from{opacity:0;}to{opacity:1;}}
+  .section-title{color:var(--primary);font-size:22px;border-right:5px solid var(--accent);padding-right:12px;margin:25px 0 15px;}
+  .card{background:var(--card);border-radius:10px;padding:18px 20px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-right:4px solid var(--secondary);}
+  .card h3{color:var(--primary);margin-bottom:8px;font-size:17px;}
+  .card p{font-size:14.5px;color:#555;margin-bottom:8px;}
+  .card .meta{font-size:12.5px;color:#999;}
+  .tag{display:inline-block;background:#eafaf1;color:var(--secondary);padding:3px 10px;border-radius:12px;font-size:12px;margin-left:6px;}
+  a.btn{display:inline-block;background:var(--accent);color:#fff;padding:6px 16px;border-radius:18px;font-size:13px;text-decoration:none;margin-top:6px;}
+  a.btn:hover{background:#e67e22;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px;}
+  .public-note{background:#fff3cd;border:1px solid #ffeeba;color:#856404;padding:12px 16px;border-radius:8px;margin:15px 0;font-size:14px;}
+  .intro{background:#eafaf1;padding:18px;border-radius:10px;margin-bottom:20px;font-size:15px;}
+  footer{text-align:center;padding:25px;color:#888;font-size:13px;margin-top:40px;border-top:1px solid #ddd;}
+  .law-article{border-bottom:1px dashed #ddd;padding:10px 0;}
+  .law-article b{color:var(--primary);}
+  details{background:#fff;border-radius:8px;padding:10px 15px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  details summary{cursor:pointer;font-weight:bold;color:var(--primary);}
+  .hidden-search{display:none !important;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 المكتبة الإلكترونية لموظفي الوحدة المحلية - قرية الشعراء</h1>
+  <p>مركز ومدينة دمياط - محافظة دمياط | منصة معرفية شاملة (تعمل بدون إنترنت)</p>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="🔍 ابحث في المكتبة (قوانين، تدريبات، نماذج، إفادات...)" onkeyup="searchLibrary()">
+</div>
+
+<nav>
+  <button class="active" onclick="showSection('home')">🏠 الرئيسية</button>
+  <button onclick="showSection('laws')">⚖️ القوانين واللوائح</button>
+  <button onclick="showSection('training')">🎓 التدريبات والدورات</button>
+  <button onclick="showSection('forms')">📄 النماذج والإفادات</button>
+  <button onclick="showSection('guides')">📘 أدلة الإجراءات</button>
+  <button onclick="showSection('digital')">💻 المهارات الرقمية</button>
+  <button onclick="showSection('general')">ℹ️ معلومات عامة</button>
+</nav>
+
+<main>
+
+<!-- ==================== HOME ==================== -->
+<section id="home" class="active">
+  <div class="intro">
+    <h2 style="color:var(--primary);margin-bottom:10px;">مرحباً بك 👋</h2>
+    <p>هذه المكتبة الإلكترونية مخصصة لموظفي الوحدة المحلية لقرية الشعراء، وهي مفتوحة أيضاً لأي زائر أو موظف من وحدات أخرى للاستفادة من المحتوى العام (القوانين، التدريبات، الإرشادات).</p>
+    <p style="margin-top:10px;">تحتوي المكتبة على: ملخصات قانونية، روابط تدريبات مجانية معتمدة، نماذج ومستندات رسمية، أدلة إجراءات عمل، ومعلومات عن القرية والوحدة المحلية.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>⚖️ قانون الخدمة المدنية</h3>
+      <p>ملخص شامل لأهم مواد قانون الخدمة المدنية رقم 81 لسنة 2016 ولائحته التنفيذية: التعيين، الترقيات، الأجور، الجزاءات، الإجازات.</p>
+      <a class="btn" onclick="showSection('laws')">عرض القسم</a>
+    </div>
+    <div class="card">
+      <h3>🎓 تدريبات مجانية معتمدة</h3>
+      <p>روابط لمنصات Edraak، مهاراتك، Cisco Networking Academy، ESCWA وغيرها لتطوير المهارات والحصول على شهادات.</p>
+      <a class="btn" onclick="showSection('training')">عرض القسم</a>
+    </div>
+    <div class="card">
+      <h3>📄 النماذج والإفادات</h3>
+      <p>نماذج طلبات الإفادات، الإجازات، التقارير الدورية، وأهم النماذج الحكومية المستخدمة.</p>
+      <a class="btn" onclick="showSection('forms')">عرض القسم</a>
+    </div>
+    <div class="card">
+      <h3>📘 أدلة الإجراءات</h3>
+      <p>دليل تشغيلي مبسط لأهم الخدمات والإجراءات داخل الوحدة المحلية لكل قسم.</p>
+      <a class="btn" onclick="showSection('guides')">عرض القسم</a>
+    </div>
+  </div>
+
+  <div class="public-note">
+    📢 ملاحظة: هذه المكتبة تحتوي على محتوى عام مفيد لجميع الموظفين والزوار. المستندات الداخلية الخاصة بالوحدة (بيانات الموظفين، الملفات الإدارية الداخلية) لا تُنشر هنا حفاظاً على الخصوصية.
+  </div>
+</section>
+
+<!-- ==================== LAWS ==================== -->
+<section id="laws">
+  <h2 class="section-title">⚖️ القوانين واللوائح</h2>
+
+  <details open>
+    <summary>📖 قانون الخدمة المدنية رقم 81 لسنة 2016 (ملخص أهم المواد)</summary>
+    <div style="padding-top:10px;">
+      <div class="law-article"><b>التعيين:</b> يكون التعيين في الوظائف العامة عن طريق المسابقات العامة وفقاً للشروط التي تحددها اللائحة التنفيذية، مع فترة اختبار لا تزيد عن سنة للموظف الجديد.</div>
+      <div class="law-article"><b>الأجور والعلاوات:</b> يُحدد الأجر الوظيفي وفقاً للهيكل الوظيفي والدرجة المالية، مع علاوة دورية سنوية تحدد نسبتها بقرار من رئيس مجلس الوزراء بناءً على عرض الوزير المختص.</div>
+      <div class="law-article"><b>الترقيات:</b> تكون الترقية للدرجة الأعلى مباشرة عن طريق الاختيار أو الأقدمية حسب الأحكام المنظمة، بشرط توافر مدة الخبرة المطلوبة وعدم وجود جزاءات مؤثرة.</div>
+      <div class="law-article"><b>الإجازات:</b> يحق للموظف إجازة اعتيادية سنوية، وإجازة عارضة (7 أيام)، وإجازات مرضية، وإجازة وضع للمرأة العاملة (4 أشهر)، وإجازات خاصة أخرى وفقاً للأحكام المنظمة.</div>
+      <div class="law-article"><b>التقييم الوظيفي:</b> يخضع كل موظف لتقييم سنوي لكفاءة الأداء (ممتاز - كفء - فوق المتوسط - تحت المتوسط - ضعيف)، ويؤثر التقييم على الترقي والحوافز.</div>
+      <div class="law-article"><b>الواجبات:</b> أداء العمل بدقة وأمانة، الحضور في المواعيد المحددة، المحافظة على كرامة الوظيفة، عدم الجمع بين الوظيفة العامة وأي عمل آخر إلا بإذن.</div>
+      <div class="law-article"><b>المحظورات:</b> يُحظر على الموظف الجمع بين وظيفته وعمل آخر بأجر، أو الإفصاح عن أسرار العمل، أو استخدام نفوذ الوظيفة لتحقيق منفعة شخصية.</div>
+      <div class="law-article"><b>الجزاءات التأديبية:</b> تشمل الإنذار، اللوم، الحرمان من العلاوة، تأخير الترقية، الخصم من الأجر، الوقف عن العمل، الفصل من الخدمة - وفق تدرج تأديبي.</div>
+      <div class="law-article"><b>انتهاء الخدمة:</b> تنتهي الخدمة بالاستقالة، الوصول للسن القانونية للتقاعد (وفق آخر تعديلات قوانين التأمينات)، أو العجز الكامل، أو الوفاة، أو الفصل بقرار تأديبي.</div>
+      <div class="law-article" style="border-bottom:none;"><b>ملحوظة:</b> هذا ملخص إرشادي عام لأهم محاور القانون. للنص الكامل والتعديلات المحدثة يُرجى الرجوع للجريدة الرسمية أو موقع مجلس الوزراء / الجهاز المركزي للتنظيم والإدارة.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>🏛️ قانون الإدارة المحلية رقم 43 لسنة 1979 وتعديلاته (أهم المحاور)</summary>
+    <div style="padding-top:10px;">
+      <div class="law-article"><b>التقسيم الإداري:</b> ينظم القانون مستويات الإدارة المحلية (محافظة - مركز/مدينة - وحدة محلية قروية أو حضرية) وتوزيع الاختصاصات بينها.</div>
+      <div class="law-article"><b>اختصاصات الوحدة المحلية القروية:</b> تشمل النظافة، الإنارة، الطرق الداخلية، مرافق الصرف الصحي، الأسواق، الشهر العقاري للوحدات السكنية، خدمات المواطنين الورقية والرقمية.</div>
+      <div class="law-article"><b>المجالس الشعبية المحلية:</b> دورها الرقابي والتشريعي على مستوى الوحدة، ومتابعة تنفيذ الخطط التنموية والموازنة.</div>
+      <div class="law-article" style="border-bottom:none;"><b>التنمية المحلية:</b> الوحدات المحلية مسؤولة عن إعداد خطط التنمية المحلية بالتنسيق مع الجهات القومية (مياه - كهرباء - طرق - تعليم - صحة).</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>🌳 قوانين البيئة والاستدامة ذات الصلة</summary>
+    <div style="padding-top:10px;">
+      <div class="law-article"><b>قانون البيئة رقم 4 لسنة 1994 وتعديلاته (رقم 9 لسنة 2009):</b> ينظم معايير حماية البيئة من التلوث، إدارة المخلفات الصلبة، ومسؤوليات الجهات الإدارية المحلية.</div>
+      <div class="law-article"><b>قانون تنظيم إدارة المخلفات رقم 202 لسنة 2020:</b> ينظم منظومة جمع وفصل وتدوير المخلفات الصلبة البلدية على مستوى الوحدات المحلية.</div>
+      <div class="law-article" style="border-bottom:none;"><b>الاستراتيجية الوطنية لتغير المناخ 2050:</b> إطار وطني لتقليل البصمة الكربونية وتعزيز التحول للطاقة النظيفة - مرجعية لتقارير حصر الكربون.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>💻 قانون حماية البيانات الشخصية رقم 151 لسنة 2020</summary>
+    <div style="padding-top:10px;">
+      <div class="law-article"><b>الهدف:</b> تنظيم جمع ومعالجة وتخزين البيانات الشخصية للمواطنين، وهو مرجعي مهم لأي نظام رقمي (كالمكتبة الإلكترونية ومنظومات الشكاوى).</div>
+      <div class="law-article" style="border-bottom:none;"><b>الالتزامات:</b> الحصول على موافقة صريحة قبل جمع البيانات، تأمين البيانات المخزنة، عدم مشاركتها مع طرف ثالث دون مبرر قانوني.</div>
+    </div>
+  </details>
+</section>
+
+<!-- ==================== TRAINING ==================== -->
+<section id="training">
+  <h2 class="section-title">🎓 التدريبات والدورات المجانية المعتمدة</h2>
+  <p style="margin-bottom:15px;">روابط مباشرة لمنصات تدريب مجانية موثوقة، يمكن لأي موظف التسجيل فيها والحصول على شهادات معتمدة لدعم ملف التدريب الشخصي والترقيات.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>منصة إدراك (Edraak)</h3>
+      <p>دورات مجانية بالعربية في الإدارة، القيادة، التحول الرقمي، ومهارات الأعمال.</p>
+      <span class="tag">إدارة</span><span class="tag">قيادة</span>
+      <br><a class="btn" href="https://www.edraak.org" target="_blank">فتح المنصة</a>
+    </div>
+    <div class="card">
+      <h3>مهاراتك (Maharatak)</h3>
+      <p>منصة تدريب مهني مجانية موجهة للموظفين الحكوميين بالعربية.</p>
+      <span class="tag">مهارات وظيفية</span>
+      <br><a class="btn" href="https://maharatech.gov.eg" target="_blank">فتح المنصة</a>
+    </div>
+    <div class="card">
+      <h3>Cisco Networking Academy</h3>
+      <p>دورات مجانية في الشبكات، الأمن السيبراني، الذكاء الاصطناعي، ومهارات التوظيف.</p>
+      <span class="tag">سيبراني</span><span class="tag">شبكات</span>
+      <br><a class="btn" href="https://www.netacad.com" target="_blank">فتح المنصة</a>
+    </div>
+    <div class="card">
+      <h3>أكاديمية ESCWA الإلكترونية</h3>
+      <p>دورات الأمم المتحدة الإسكوا في الحوكمة، التنمية المستدامة، والإدارة العامة.</p>
+      <span class="tag">حوكمة</span><span class="tag">SDGs</span>
+      <br><a class="btn" href="https://elearning.unescwa.org" target="_blank">فتح المنصة</a>
+    </div>
+    <div class="card">
+      <h3>Coursera - دورات مجانية للتدقيق</h3>
+      <p>دورات عالمية (مع إمكانية الاستماع للمحتوى مجاناً Audit) في الإدارة والتحول الرقمي.</p>
+      <span class="tag">عالمي</span>
+      <br><a class="btn" href="https://www.coursera.org" target="_blank">فتح المنصة</a>
+    </div>
+    <div class="card">
+      <h3>الأكاديمية المصرية لحقوق الإنسان والتنمية</h3>
+      <p>دورات في الحوكمة الرشيدة والمشاركة المجتمعية.</p>
+      <span class="tag">حوكمة محلية</span>
+      <br><a class="btn" href="https://www.eahrd.org" target="_blank">فتح المنصة</a>
+    </div>
+  </div>
+
+  <h3 class="section-title" style="font-size:18px;margin-top:30px;">📌 مسارات مقترحة حسب التخصص</h3>
+  <div class="card">
+    <h3>للعاملين في تكنولوجيا المعلومات</h3>
+    <p>Cisco IT Essentials → Cybersecurity Essentials → CCNA Introduction to Networks → AI Fundamentals</p>
+  </div>
+  <div class="card">
+    <h3>للعاملين في الإدارة والتنمية</h3>
+    <p>إدراك: مبادئ الإدارة → القيادة الفعالة → التخطيط الاستراتيجي → إدارة المشاريع الحكومية</p>
+  </div>
+  <div class="card">
+    <h3>للعاملين في خدمة المواطنين</h3>
+    <p>مهاراتك: مهارات التواصل → خدمة العملاء الحكومية → التعامل مع الشكاوى</p>
+  </div>
+</section>
+
+<!-- ==================== FORMS ==================== -->
+<section id="forms">
+  <h2 class="section-title">📄 النماذج والإفادات الشائعة</h2>
+  <p style="margin-bottom:15px;">نماذج إرشادية عامة شائعة الاستخدام في الوحدات المحلية. يمكن طباعتها أو تعديلها حسب ختم وشعار الوحدة.</p>
+
+  <div class="card">
+    <h3>📝 نموذج طلب إفادة (عامة)</h3>
+    <p>السيد الأستاذ/ رئيس الوحدة المحلية لقرية الشعراء<br>
+    تحية طيبة وبعد،<br>
+    يرجى من سعادتكم التكرم بالموافقة على إصدار إفادة بـ [بيان الغرض: العمل / الجهة الموجهة إليها]، وذلك للاستخدام في [الغرض].<br>
+    وتفضلوا بقبول وافر الاحترام.<br><br>
+    الاسم: ........................<br>
+    الوظيفة: ........................<br>
+    التاريخ: ...... / ...... / ..........<br>
+    التوقيع: ........................</p>
+  </div>
+
+  <div class="card">
+    <h3>🌴 نموذج طلب إجازة</h3>
+    <p>السيد الأستاذ/ رئيس الوحدة المحلية لقرية الشعراء<br>
+    أرجو الموافقة على منحي إجازة [اعتيادية / عارضة / مرضية] لمدة .......... يوم،<br>
+    من تاريخ .... / .... / ........ إلى تاريخ .... / .... / ........<br>
+    وذلك للظروف الآتية: ..................................................<br><br>
+    الاسم: ........................ | الوظيفة: ........................<br>
+    التوقيع: ........................ | موافقة المسؤول المباشر: ........................</p>
+  </div>
+
+  <div class="card">
+    <h3>📊 نموذج تقرير دوري عن سير العمل</h3>
+    <p>
+    القسم: .................... | الفترة من: .... إلى: ....<br>
+    1. الأعمال المنفذة خلال الفترة: ...........................................<br>
+    2. المعوقات التي واجهت العمل: ...........................................<br>
+    3. المقترحات للتطوير: ...........................................<br>
+    4. المؤشرات الكمية (عدد المعاملات / المستفيدين): ...........................................<br><br>
+    إعداد: .................... | مراجعة: ....................</p>
+  </div>
+
+  <div class="card">
+    <h3>📋 نموذج محضر اجتماع</h3>
+    <p>
+    موضوع الاجتماع: ....................<br>
+    التاريخ: .... / .... / .......... | المكان: ....................<br>
+    الحضور: ....................................................................<br>
+    أهم النقاط التي تم مناقشتها: ....................................................................<br>
+    القرارات والتوصيات: ....................................................................<br>
+    موعد المتابعة القادم: .... / .... / ..........</p>
+  </div>
+
+  <div class="card">
+    <h3>🛠️ نموذج بلاغ عطل / صيانة</h3>
+    <p>
+    نوع العطل: [كهرباء / مياه / صرف صحي / طريق / إنارة عامة / أخرى]<br>
+    الموقع بالتفصيل: ....................................<br>
+    تاريخ البلاغ: .... / .... / .......... | اسم المبلغ: ....................<br>
+    وصف المشكلة: ....................................................................<br>
+    الإجراء المتخذ: ....................................................................<br>
+    تاريخ الإغلاق: .... / .... / ..........</p>
+  </div>
+</section>
+
+<!-- ==================== GUIDES ==================== -->
+<section id="guides">
+  <h2 class="section-title">📘 أدلة الإجراءات والعمليات</h2>
+
+  <details open>
+    <summary>🏢 الدليل العام لاستقبال المواطنين</summary>
+    <div style="padding-top:10px;">
+      <div class="law-article"><b>الخطوة 1:</b> استقبال المواطن بأدب وتحديد طبيعة الطلب (إفادة، شكوى، استعلام، متابعة معاملة).</div>
+      <div class="law-article"><b>الخطوة 2:</b> توجيه المواطن للقسم المختص أو الموظف المسؤول مباشرة.</div>
+      <div class="law-article"><b>الخطوة 3:</b> تسجيل الطلب في سجل الوارد (ورقياً أو عبر النظام الرقمي إن وجد).</div>
+      <div class="law-article"><b>الخطوة 4:</b> تحديد مدة زمنية متوقعة للرد، وإخبار المواطن بها.</div>
+      <div class="law-article" style="border-bottom:none;"><b>الخطوة 5:</b> المتابعة وإغلاق الطلب وتسجيله كمكتمل.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>♻️ الدليل العام لإدارة النظافة والمخلفات</summary>
+    <div style="padding-top:10px;">
+      <div class="law-article"><b>الجمع:</b> جدول دوري لتغطية شوارع القرية بالسيارات والعمالة الميدانية.</div>
+      <div class="law-article"><b>الفصل من المصدر:</b> تشجيع فصل المخلفات العضوية عن غير العضوية باستخدام حاويات مخصصة.</div>
+      <div class="law-article"><b>التدوير:</b> توجيه المخلفات القابلة للتدوير (كومبوست/RDF) للجهات المتخصصة وتقليل نسبة المرفوض.</div>
+      <div class="law-article" style="border-bottom:none;"><b>المتابعة:</b> رصد المؤشرات شهرياً (كميات الجمع، عدد الحاويات، نسبة التغطية).</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>🚨 دليل التعامل مع البلاغات الطارئة (حريق / كسر ماسورة)</summary>
+    <div style="padding-top:10px;">
+      <div class="law-article"><b>1. استلام البلاغ:</b> تسجيل الوقت والموقع بدقة فور استلام البلاغ.</div>
+      <div class="law-article"><b>2. الإخطار:</b> الاتصال الفوري بالجهات المختصة (الحماية المدنية / شركة المياه / شركة الكهرباء حسب نوع البلاغ).</div>
+      <div class="law-article"><b>3. التواجد الميداني:</b> انتقال فريق من الوحدة للموقع لتأمينه وتوجيه المواطنين.</div>
+      <div class="law-article" style="border-bottom:none;"><b>4. التوثيق:</b> تسجيل البلاغ والإجراء المتخذ في سجل المخاطر للرجوع إليه إحصائياً.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>👥 دليل تقييم أداء الموظفين</summary>
+    <div style="padding-top:10px;">
+      <div class="law-article"><b>المعايير الأساسية:</b> الالتزام بالحضور، جودة الأداء، التعاون، الالتزام بالتعليمات، روح الابتكار.</div>
+      <div class="law-article"><b>التوقيت:</b> يتم التقييم سنوياً وفق النموذج المعتمد من الجهاز المركزي للتنظيم والإدارة.</div>
+      <div class="law-article" style="border-bottom:none;"><b>الاستخدام:</b> نتائج التقييم تؤثر على العلاوات والترقيات والحوافز.</div>
+    </div>
+  </details>
+</section>
+
+<!-- ==================== DIGITAL SKILLS ==================== -->
+<section id="digital">
+  <h2 class="section-title">💻 المهارات الرقمية للموظفين</h2>
+
+  <div class="card">
+    <h3>🔐 أساسيات الأمن السيبراني للموظف الحكومي</h3>
+    <p>- لا تشارك كلمات المرور مع أي شخص.<br>
+    - استخدم كلمة مرور قوية (12 حرف على الأقل، تحتوي على أرقام ورموز).<br>
+    - لا تفتح روابط أو مرفقات من مصادر غير معروفة.<br>
+    - قم بعمل نسخة احتياطية دورية للملفات الهامة على فلاش ميموري منفصل.<br>
+    - سجّل خروجك من أي نظام رقمي بعد الانتهاء من استخدامه.</p>
+  </div>
+
+  <div class="card">
+    <h3>📊 أساسيات التعامل مع الملفات الإلكترونية</h3>
+    <p>- استخدم تسمية واضحة للملفات (التاريخ_الموضوع_الإصدار).<br>
+    - احتفظ بنسخة PDF من المستندات النهائية.<br>
+    - استخدم Excel لتسجيل البيانات بشكل منظم بدلاً من الورق حيثما أمكن.<br>
+    - راجع الملفات قبل إرسالها أو طباعتها.</p>
+  </div>
+
+  <div class="card">
+    <h3>🤖 مدخل للذكاء الاصطناعي في العمل الحكومي</h3>
+    <p>الذكاء الاصطناعي يمكن أن يساعد في: تلخيص المستندات الطويلة، صياغة الخطابات والتقارير، تحليل البيانات والإحصائيات، الترجمة، والإجابة عن الاستفسارات الشائعة. الاستخدام المسؤول يشمل مراجعة المخرجات قبل اعتمادها رسمياً.</p>
+  </div>
+</section>
+
+<!-- ==================== GENERAL INFO ==================== -->
+<section id="general">
+  <h2 class="section-title">ℹ️ معلومات عامة عن قرية الشعراء</h2>
+
+  <div class="card">
+    <h3>📍 الموقع والنطاق</h3>
+    <p>قرية الشعراء تتبع مركز ومدينة دمياط، محافظة دمياط، ويبلغ عدد سكانها ما يقارب 49,000 - 50,000 نسمة.</p>
+    <p style="margin-top:8px;"><b>المساحة الكلية للقرية:</b> 3.47 كم² (كيلومتر مربع)<br>
+    <b>المساحة المأهولة (السكنية):</b> 190 فدان<br>
+    <b>المساحة الزراعية:</b> 454 فدان و22 قيراط<br>
+    <b>المساحة المنزرعة فعح (محاصيل):</b> 454 فدان و5 قيراط و10 سهم</p>
+    <p style="margin-top:8px;font-size:13px;color:#888;">ملحوظة: المساحة المخططة (294.62 فدان) الواردة سابقاً تخص مشروع "حيينا" فقط، وهو جزء من النطاق العمراني للقرية، وليس مساحة القرية كاملة.</p>
+  </div>
+
+  <div class="card">
+    <h3>🪑 النشاط الاقتصادي</h3>
+    <p>تشتهر القرية بصناعة الأثاث والمفروشات والتنجيد، بالإضافة إلى صناعة منتجات الألبان والحلويات، وتقع بالقرب من مدينة الأثاث بدمياط.</p>
+  </div>
+
+  <div class="card">
+    <h3>🌳 مبادرات بيئية</h3>
+    <p>تنفذ القرية مبادرة "100 مليون شجرة" بزراعة وترقيم أشجار على مستوى عدة مواقع، إلى جانب جهود لخفض حرق قش الأرز وتحويله لعلف حيواني، وتركيب حاويات نظافة شمسية ذكية.</p>
+  </div>
+
+  <div class="card">
+    <h3>🔗 روابط مفيدة للوحدة المحلية</h3>
+    <p>
+    - الخريطة الذكية للقرية: <a href="https://shoravillage.github.io/map/" target="_blank">shoravillage.github.io/map</a><br>
+    - تطبيق "شارك" للبلاغات: متاح عبر GitHub (dinaoraby86-cyber)
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>📞 معلومات التواصل</h3>
+    <p>للتواصل مع الوحدة المحلية لقرية الشعراء، يرجى التوجه لمقر الوحدة المحلية أو التواصل عبر القنوات الرسمية المعتمدة لمركز ومدينة دمياط.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  المكتبة الإلكترونية لموظفي الوحدة المحلية - قرية الشعراء © 2026 | تعمل بدون إنترنت - يمكن نسخها على أي جهاز
+</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.getElementById('searchInput').value='';
+  document.querySelectorAll('.card, details').forEach(el=>el.classList.remove('hidden-search'));
+}
+
+function searchLibrary(){
+  const term = document.getElementById('searchInput').value.trim();
+  if(term===''){
+    document.querySelectorAll('.card, details').forEach(el=>el.classList.remove('hidden-search'));
+    return;
+  }
+  // show all sections while searching
+  document.querySelectorAll('section').forEach(s=>s.classList.add('active'));
+  document.querySelectorAll('.card, details').forEach(el=>{
+    const text = el.innerText.toLowerCase();
+    if(text.includes(term.toLowerCase())){
+      el.classList.remove('hidden-search');
+    } else {
+      el.classList.add('hidden-search');
+    }
+  });
+}
+</script>
+
+</body>
+</html>
